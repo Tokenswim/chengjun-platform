@@ -41,9 +41,9 @@
 它可以由两种方式产生：
 
 - **手写**：按下面的格式速查写 Markdown，打包成 zip 后改名 `.cjdoc`。
-- **让 agent 转**：把 Word 或纯文本交给 AI 助手，附上平台的文稿格式规范，由它转换并自检。
+- **让 agent 转**：把 Word 或纯文本交给 AI 助手，附上 [`docs/README-FIRST.md`](docs/README-FIRST.md) 与
+  [`docs/文稿格式-v0.1.md`](docs/文稿格式-v0.1.md)，由它转换并自检。
   适合已经为组会、读书会准备好的稿子——一次转换就能变成可读、可标注的页面。
-  Windows 包内附 `spec/README-FIRST.md`，就是给 agent 看的转换规范。
 
 **底本.txt 决定信任等级**：包里带它，平台会逐字比对，改字、漏段当场现形，该篇记为 A 级；
 没有它则跳过比对，记为 B 级（待人工校对）。底本一行一段即可，比对时忽略空白。
@@ -95,6 +95,20 @@ jiangling | 江陵 | place | 秦縣名，屬南郡。
 ```bash
 zip -r 某篇.cjdoc doc.cj.md assets
 ```
+
+## 规范、示例与校验
+
+- **格式规范**：[`docs/文稿格式-v0.1.md`](docs/文稿格式-v0.1.md)，语法的完整定义与类名对应。
+  给 agent 用的速查单独一份：[`docs/README-FIRST.md`](docs/README-FIRST.md)。
+- **示例**：[`examples/`](examples)。一份官方格式演示件（只节录一简，专供对照格式），
+  一份完整的读书会文稿，另有同一份文稿的只读 HTML 预览。
+- **校验**：仓库里带一份与平台导入同一实现的校验器，可直接跑：
+
+```bash
+python3 tools/validate_cjdoc.py examples/學為偽書案.cjdoc
+```
+
+  退出码 0 表示通过；加 `--source 底本.txt` 还会做逐字守恒校验。
 
 ## 现在能做什么，还不能做什么
 
