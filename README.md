@@ -100,12 +100,12 @@ zip -r 某篇.cjdoc doc.cj.md assets
 
 - **格式规范**：[`docs/文稿格式-v0.1.md`](docs/文稿格式-v0.1.md)，语法的完整定义与类名对应。
   给 agent 用的速查单独一份：[`docs/README-FIRST.md`](docs/README-FIRST.md)。
-- **示例**：[`examples/`](examples)。一份官方格式演示件（只节录一简，专供对照格式），
-  一份完整的读书会文稿，另有同一份文稿的只读 HTML 预览。
+- **示例**：[`examples/`](examples)。一份完整的读书会文稿（岳麓秦简《学为伪书案》），
+  含释文、分层注释与实体释义，导出为单个网页，浏览器直接打开即可。
 - **校验**：仓库里带一份与平台导入同一实现的校验器，可直接跑：
 
 ```bash
-python3 tools/validate_cjdoc.py examples/學為偽書案.cjdoc
+python3 tools/validate_cjdoc.py 某篇.cjdoc
 ```
 
   退出码 0 表示通过；加 `--source 底本.txt` 还会做逐字守恒校验。
