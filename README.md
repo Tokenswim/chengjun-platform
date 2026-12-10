@@ -12,7 +12,7 @@
 
 | 平台 | 文件 |
 |---|---|
-| macOS（Apple Silicon） | `成均標註平台-1.0.1-20261203.dmg` |
+| macOS（Apple Silicon） | `ChengJun-1.0.1-macOS-arm64-20261203.dmg` |
 | Windows | `ChengJun-1.0.1-Windows-20261203.zip` |
 
 ## 安装
